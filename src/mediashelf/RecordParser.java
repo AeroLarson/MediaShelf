@@ -5,7 +5,7 @@ package mediashelf;
  * Line format: TYPE|title|year|rating|STATUS|creator|extra
  *
  * @author Aero Larson
- * @version Week 3
+ * @version Week 4
  */
 public class RecordParser {
 
@@ -28,13 +28,14 @@ public class RecordParser {
 
         MediaType type;
         Status status;
+        // toUpperCase so "book" works if the file gets edited by hand
         try {
-            type = MediaType.valueOf(fields[0].trim());
+            type = MediaType.valueOf(fields[0].trim().toUpperCase());
         } catch (IllegalArgumentException e) {
             throw new InvalidMediaException("Unknown type \"" + fields[0] + "\"", lineNumber, e);
         }
         try {
-            status = Status.valueOf(fields[4].trim());
+            status = Status.valueOf(fields[4].trim().toUpperCase());
         } catch (IllegalArgumentException e) {
             throw new InvalidMediaException("Unknown status \"" + fields[4] + "\"", lineNumber, e);
         }

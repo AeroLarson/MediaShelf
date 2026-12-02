@@ -5,7 +5,7 @@ package mediashelf;
  * Uses a 2D array: rows are media types, columns are ratings.
  *
  * @author Aero Larson
- * @version Week 3
+ * @version Week 4
  */
 public class LibraryStats {
 
@@ -42,6 +42,10 @@ public class LibraryStats {
      * @return how many items of that type have that rating
      */
     public int getCount(MediaType type, int rating) {
+        // anything outside 1-5 would go past the end of the array
+        if (rating < MediaItem.MIN_RATING || rating > MediaItem.MAX_RATING) {
+            return 0;
+        }
         return ratingCounts[type.ordinal()][rating - 1];
     }
 

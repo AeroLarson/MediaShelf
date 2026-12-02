@@ -4,7 +4,7 @@ package mediashelf;
  * A movie. Movie is-a MediaItem.
  *
  * @author Aero Larson
- * @version Week 2
+ * @version Week 4
  */
 public class Movie extends MediaItem {
 
@@ -53,7 +53,7 @@ public class Movie extends MediaItem {
     }
 
     /**
-     * @return like "2h 28m", or "45m" if under an hour
+     * @return like "2h 28m", "2h", or "45m"
      */
     @Override
     public String getSummary() {
@@ -61,6 +61,10 @@ public class Movie extends MediaItem {
         int leftover = minutes % 60;
         if (hours == 0) {
             return leftover + "m";
+        }
+        // "2h" looks better than "2h 0m"
+        if (leftover == 0) {
+            return hours + "h";
         }
         return hours + "h " + leftover + "m";
     }

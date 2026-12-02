@@ -10,7 +10,7 @@ import java.util.List;
  * Library has-many MediaItems.
  *
  * @author Aero Larson
- * @version Week 2
+ * @version Week 4
  */
 public class Library {
 
@@ -25,9 +25,16 @@ public class Library {
     }
 
     /**
+     * Adds an item.
+     *
      * @param item the item to add
+     * @throws IllegalArgumentException if item is null
      */
     public void addItem(MediaItem item) {
+        // a null in the list crashes search, sort, and stats later
+        if (item == null) {
+            throw new IllegalArgumentException("Can't add a null item");
+        }
         items.add(item);
     }
 
