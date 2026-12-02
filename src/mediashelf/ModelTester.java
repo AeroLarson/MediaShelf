@@ -262,6 +262,23 @@ public class ModelTester {
             check("should be ok: " + e.getMessage(), false);
         }
         tryBadBook("2 years from now", "Book", Year.now().getValue() + 2, 3, "Author", 100);
+
+        // really long title, make sure it saves and loads the same
+        try {
+            String longTitle = "";
+            for (int i = 0; i < 50; i++) {
+                longTitle += "very long title ";
+            }
+            Library longOne = new Library();
+            longOne.addItem(new Book(longTitle, 2000, 3, Status.PLANNED, "Author", 100));
+            File saved = new File("data/test-long.txt");
+            files.save(longOne, saved);
+            String loadedTitle = files.load(saved).getItems().get(0).getTitle();
+            saved.delete();
+            check("800 character title saves and loads", loadedTitle.equals(longTitle.trim()));
+        } catch (IOException | InvalidMediaException e) {
+            check("long title: " + e.getMessage(), false);
+        }
     }
 
     /**
