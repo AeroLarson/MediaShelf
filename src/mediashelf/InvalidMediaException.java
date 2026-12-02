@@ -5,15 +5,17 @@ package mediashelf;
  * InvalidMediaException is-an Exception.
  *
  * @author Aero Larson
- * @version Week 2
+ * @version Week 4
  */
 public class InvalidMediaException extends Exception {
 
+    /** Eclipse wants this for Serializable classes. */
     private static final long serialVersionUID = 1L;
 
     /** Means the error didn't come from a file. */
     public static final int NO_LINE = -1;
 
+    /** Which line of the file was bad. */
     private final int lineNumber;
 
     /**
@@ -49,6 +51,8 @@ public class InvalidMediaException extends Exception {
     }
 
     /**
+     * Gets the line number of the bad line.
+     *
      * @return the line number, or NO_LINE
      */
     public int getLineNumber() {
@@ -56,6 +60,8 @@ public class InvalidMediaException extends Exception {
     }
 
     /**
+     * Checks if the error came from a file.
+     *
      * @return true if the error came from a file line
      */
     public boolean hasLineNumber() {

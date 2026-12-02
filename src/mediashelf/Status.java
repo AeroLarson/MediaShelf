@@ -4,11 +4,14 @@ package mediashelf;
  * How far along I am with an item.
  *
  * @author Aero Larson
- * @version Week 2
+ * @version Week 4
  */
 public enum Status {
+    /** Haven't started it yet. */
     PLANNED("Planned"),
+    /** Started but not done. */
     IN_PROGRESS("In progress"),
+    /** Done with it. */
     FINISHED("Finished");
 
     private final String displayName;

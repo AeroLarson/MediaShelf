@@ -4,7 +4,7 @@ package mediashelf;
  * A book. Book is-a MediaItem.
  *
  * @author Aero Larson
- * @version Week 2
+ * @version Week 4
  */
 public class Book extends MediaItem {
 
@@ -12,6 +12,8 @@ public class Book extends MediaItem {
     private int pages;
 
     /**
+     * Makes a book.
+     *
      * @param title  the title
      * @param year   year published
      * @param rating 1 to 5 stars

@@ -39,6 +39,8 @@ public class Library {
     }
 
     /**
+     * Removes an item.
+     *
      * @param item the item to remove
      * @return true if it was removed
      */
@@ -54,6 +56,8 @@ public class Library {
     }
 
     /**
+     * Gets how many items there are.
+     *
      * @return number of items
      */
     public int size() {
@@ -61,6 +65,8 @@ public class Library {
     }
 
     /**
+     * Gets all the items.
+     *
      * @return a read-only list of the items
      */
     public List<MediaItem> getItems() {
@@ -90,6 +96,8 @@ public class Library {
     }
 
     /**
+     * Gets only one type, like just the games.
+     *
      * @param type the type to keep
      * @return all items of that type
      */

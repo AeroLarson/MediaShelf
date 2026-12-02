@@ -4,7 +4,7 @@ package mediashelf;
  * A video game. Game is-a MediaItem.
  *
  * @author Aero Larson
- * @version Week 2
+ * @version Week 4
  */
 public class Game extends MediaItem {
 
@@ -12,6 +12,8 @@ public class Game extends MediaItem {
     private int hoursPlayed;
 
     /**
+     * Makes a game.
+     *
      * @param title       the title
      * @param year        release year
      * @param rating      1 to 5 stars

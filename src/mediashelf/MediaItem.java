@@ -8,7 +8,7 @@ import java.time.Year;
  * MediaItem is-a Recordable and is-a Comparable. MediaItem has-a Status.
  *
  * @author Aero Larson
- * @version Week 3
+ * @version Week 4
  */
 public abstract class MediaItem implements Recordable, Comparable<MediaItem> {
 
@@ -28,6 +28,8 @@ public abstract class MediaItem implements Recordable, Comparable<MediaItem> {
     private Status status;
 
     /**
+     * Sets up the parts every item has. Checks each value first.
+     *
      * @param title  the title
      * @param year   release year
      * @param rating 1 to 5 stars
@@ -95,21 +97,29 @@ public abstract class MediaItem implements Recordable, Comparable<MediaItem> {
     }
 
     /**
+     * Gets what kind of item this is.
+     *
      * @return book, movie, or game
      */
     public abstract MediaType getType();
 
     /**
+     * Gets the creator.
+     *
      * @return author, director, or platform
      */
     public abstract String getCreator();
 
     /**
+     * Gets the number that's different for each type.
+     *
      * @return pages, minutes, or hours played
      */
     public abstract int getExtraDetail();
 
     /**
+     * Gets the extra detail as text.
+     *
      * @return the extra detail in words, like "310 pages"
      */
     public abstract String getSummary();
@@ -137,6 +147,8 @@ public abstract class MediaItem implements Recordable, Comparable<MediaItem> {
     }
 
     /**
+     * Gets the title.
+     *
      * @return the title
      */
     public String getTitle() {
@@ -144,6 +156,8 @@ public abstract class MediaItem implements Recordable, Comparable<MediaItem> {
     }
 
     /**
+     * Gets the year.
+     *
      * @return the year
      */
     public int getYear() {
@@ -151,6 +165,8 @@ public abstract class MediaItem implements Recordable, Comparable<MediaItem> {
     }
 
     /**
+     * Gets the rating.
+     *
      * @return the rating
      */
     public int getRating() {
@@ -158,6 +174,8 @@ public abstract class MediaItem implements Recordable, Comparable<MediaItem> {
     }
 
     /**
+     * Gets the status.
+     *
      * @return the status
      */
     public Status getStatus() {
@@ -165,6 +183,8 @@ public abstract class MediaItem implements Recordable, Comparable<MediaItem> {
     }
 
     /**
+     * Changes the status.
+     *
      * @param status the new status
      * @throws InvalidMediaException if status is null
      */

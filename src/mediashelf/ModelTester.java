@@ -16,6 +16,12 @@ public class ModelTester {
     private static int failed = 0;
 
     /**
+     * Not used, everything here is static.
+     */
+    private ModelTester() {
+    }
+
+    /**
      * Runs the tests.
      *
      * @param args not used

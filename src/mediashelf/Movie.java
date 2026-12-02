@@ -12,6 +12,8 @@ public class Movie extends MediaItem {
     private int minutes;
 
     /**
+     * Makes a movie.
+     *
      * @param title    the title
      * @param year     release year
      * @param rating   1 to 5 stars

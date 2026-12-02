@@ -5,11 +5,14 @@ package mediashelf;
  * Each type knows its form labels, so the GUI doesn't need instanceof.
  *
  * @author Aero Larson
- * @version Week 2
+ * @version Week 4
  */
 public enum MediaType {
+    /** A book. */
     BOOK("Book", "Author", "Pages"),
+    /** A movie. */
     MOVIE("Movie", "Director", "Minutes"),
+    /** A video game. */
     GAME("Game", "Platform", "Hours played");
 
     private final String displayName;
@@ -28,6 +31,8 @@ public enum MediaType {
     }
 
     /**
+     * Gets the creator label for the form.
+     *
      * @return label for the creator field, like "Author"
      */
     public String getCreatorLabel() {
@@ -35,6 +40,8 @@ public enum MediaType {
     }
 
     /**
+     * Gets the number label for the form.
+     *
      * @return label for the number field, like "Pages"
      */
     public String getExtraLabel() {

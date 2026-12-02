@@ -37,6 +37,8 @@ public class LibraryStats {
     }
 
     /**
+     * Gets one count from the array.
+     *
      * @param type   the media type
      * @param rating 1 to 5
      * @return how many items of that type have that rating
@@ -50,6 +52,8 @@ public class LibraryStats {
     }
 
     /**
+     * Adds up one row.
+     *
      * @param type the media type
      * @return total items of that type
      */
@@ -62,6 +66,8 @@ public class LibraryStats {
     }
 
     /**
+     * Gets the average rating for one type.
+     *
      * @param type the media type
      * @return average rating for that type, or 0 if there are none
      */

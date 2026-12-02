@@ -13,6 +13,14 @@ public class RecordParser {
     public static final int FIELD_COUNT = 7;
 
     /**
+     * Makes a parser.
+     */
+    public RecordParser() {
+    }
+
+    /**
+     * Splits a line on | and builds the item from it.
+     *
      * @param line       the line from the file
      * @param lineNumber which line it is, for error messages
      * @return the item on that line
