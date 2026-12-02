@@ -2,12 +2,13 @@ package mediashelf;
 
 import java.io.File;
 import java.io.IOException;
+import java.time.Year;
 
 /**
  * Quick console tests for the model classes until the GUI is done.
  *
  * @author Aero Larson
- * @version Week 3
+ * @version Week 4
  */
 public class ModelTester {
 
@@ -85,6 +86,7 @@ public class ModelTester {
         }
 
         testWeek3();
+        testWeek4();
 
         System.out.println();
         System.out.println("passed " + passed + ", failed " + failed);
@@ -148,6 +150,112 @@ public class ModelTester {
         tryBadLine("unknown status", "BOOK|Dune|1965|3|DROPPED|Frank Herbert|412");
         tryBadLine("rating not a number", "BOOK|Dune|1965|three|PLANNED|Frank Herbert|412");
         tryBadLine("rating 9", "BOOK|Dune|1965|9|PLANNED|Frank Herbert|412");
+    }
+
+    /**
+     * Week 4 tests: trying to break things with weird input.
+     */
+    private static void testWeek4() {
+        LibraryFileManager files = new LibraryFileManager();
+
+        System.out.println();
+        System.out.println("--- empty library ---");
+        Library empty = new Library();
+        check("search empty library", empty.search("dune").size() == 0);
+        check("blank search on empty library", empty.search("").size() == 0);
+        empty.sortByTitle();
+        empty.sortByRating();
+        check("sorting empty library doesn't crash", empty.size() == 0);
+        try {
+            File saved = new File("data/test-empty.txt");
+            files.save(empty, saved);
+            check("save and load empty library", files.load(saved).size() == 0);
+            saved.delete();
+            check("load empty file", files.load(new File("data/empty-shelf.txt")).size() == 0);
+        } catch (IOException | InvalidMediaException e) {
+            check("empty library: " + e.getMessage(), false);
+        }
+
+        System.out.println();
+        System.out.println("--- messy file (blank lines, spaces, lowercase) ---");
+        try {
+            Library messy = files.load(new File("data/messy-shelf.txt"));
+            check("messy file has 3 items", messy.size() == 3);
+            check("lowercase movie read as MOVIE",
+                    messy.getItems().get(1).getType() == MediaType.MOVIE);
+            check("spaces trimmed off title",
+                    messy.getItems().get(2).getTitle().equals("Celeste"));
+        } catch (InvalidMediaException e) {
+            check("messy file line " + e.getLineNumber() + " -> " + e.getMessage(), false);
+        } catch (IOException e) {
+            check("messy file: " + e.getMessage(), false);
+        }
+
+        System.out.println();
+        System.out.println("--- missing fields ---");
+        tryBadLine("blank title", "BOOK||1965|3|PLANNED|Frank Herbert|412");
+        tryBadLine("blank author", "BOOK|Dune|1965|3|PLANNED||412");
+        tryBadLine("blank year", "BOOK|Dune||3|PLANNED|Frank Herbert|412");
+        tryBadLine("blank type", "|Dune|1965|3|PLANNED|Frank Herbert|412");
+        tryBadLine("extra field", "BOOK|Dune|1965|3|PLANNED|Frank Herbert|412|oops");
+        tryBadLine("empty line", "");
+
+        System.out.println();
+        System.out.println("--- letters and weird numbers ---");
+        tryBadLine("letters after pages", "BOOK|Dune|1965|3|PLANNED|Frank Herbert|412pages");
+        tryBadLine("decimal rating", "BOOK|Dune|1965|3.5|PLANNED|Frank Herbert|412");
+        tryBadLine("number too big for int", "BOOK|Dune|1965|3|PLANNED|Frank Herbert|99999999999");
+        tryBadLine("negative minutes", "MOVIE|Up|2009|5|FINISHED|Pete Docter|-96");
+        tryBadLine("plural type name", "BOOKS|Dune|1965|3|PLANNED|Frank Herbert|412");
+
+        System.out.println();
+        System.out.println("--- file problems ---");
+        try {
+            files.save(new Library(), new File("no-such-folder/shelf.txt"));
+            check("save into missing folder", false);
+        } catch (IOException e) {
+            check("save into missing folder -> IOException", true);
+        }
+        try {
+            files.load(new File("data"));
+            check("load a folder", false);
+        } catch (IOException e) {
+            check("load a folder -> IOException", true);
+        } catch (InvalidMediaException e) {
+            check("load a folder", false);
+        }
+
+        System.out.println();
+        System.out.println("--- other stuff ---");
+        Library library = new Library();
+        try {
+            library.addItem(null);
+            check("adding null", false);
+        } catch (IllegalArgumentException e) {
+            check("adding null -> " + e.getMessage(), true);
+        }
+
+        LibraryStats stats = new LibraryStats();
+        stats.compute(library);
+        try {
+            check("count for rating 6 is 0", stats.getCount(MediaType.BOOK, 6) == 0);
+            check("count for rating 0 is 0", stats.getCount(MediaType.BOOK, 0) == 0);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            check("count for bad rating crashed: " + e.getMessage(), false);
+        }
+
+        try {
+            Movie twoHours = new Movie("Movie", 2000, 3, Status.PLANNED, "Someone", 120);
+            check("120 minutes -> " + twoHours.getSummary(), twoHours.getSummary().equals("2h"));
+            int nextYear = Year.now().getValue() + 1;
+            new Book("Coming Soon", nextYear, 3, Status.PLANNED, "Author", 100);
+            check("next year is ok", true);
+            new Game("Not Started", 2020, 3, Status.PLANNED, "PC", 0);
+            check("0 hours is ok", true);
+        } catch (InvalidMediaException e) {
+            check("should be ok: " + e.getMessage(), false);
+        }
+        tryBadBook("2 years from now", "Book", Year.now().getValue() + 2, 3, "Author", 100);
     }
 
     /**
