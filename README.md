@@ -8,7 +8,8 @@ Intermediate Java Programming project, Fall 2026. Aero Larson.
 
 - Week 2: model classes (MediaItem, Book, Movie, Game, Library) are written with validation. `ModelTester` has some quick console tests.
 - Week 3: ratings stats (2D array) and save/load to a text file. Sample files are in `data/`.
-- Coming next: more testing, then the GUI.
+- Week 4: lots more tests (empty library, messy files, bad lines, missing files) and fixed the bugs they found. Javadoc is done.
+- Coming next: the GUI.
 
 ## Running the tests
 
