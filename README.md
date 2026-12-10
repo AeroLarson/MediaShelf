@@ -12,7 +12,7 @@ Intermediate Java Programming project, Fall 2026. Aero Larson.
 - Week 5: the GUI layout. Run `mediashelf.MediaShelfApp` to open it. It shows the sample file but the buttons don't work yet.
 - Coming next: listeners for the buttons.
 
-## Running the tests
+## Running it
 
 To open the app, run `mediashelf.MediaShelfApp` as a Java Application in Eclipse.
 
