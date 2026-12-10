@@ -122,9 +122,9 @@ public class MediaTableModel extends AbstractTableModel {
         for (int i = 1; i <= MediaItem.MAX_RATING; i++) {
             // filled star or empty star
             if (i <= rating) {
-                result += "★";
+                result += "\u2605";
             } else {
-                result += "☆";
+                result += "\u2606";
             }
         }
         return result;

@@ -50,7 +50,7 @@ public class StatsPanel extends JPanel {
 
         // header row
         for (int rating = 1; rating <= MediaItem.MAX_RATING; rating++) {
-            cells[0][rating].setText(rating + " ★");
+            cells[0][rating].setText(rating + " \u2605");
         }
         cells[0][COLS - 2].setText("Total");
         cells[0][COLS - 1].setText("Average");
